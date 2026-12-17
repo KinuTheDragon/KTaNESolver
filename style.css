@@ -73,3 +73,8 @@ img.pixel {
     image-rendering: -moz-crisp-edges;
     image-rendering: crisp-edges;
 }
+
+.code {
+    font-family: 'Courier New', Courier, monospace;
+    text-align: left;
+}

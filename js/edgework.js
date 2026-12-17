@@ -21,6 +21,7 @@ class Edgework {
         this.portsRJ45 = 0;
         this.portsSerial = 0;
         this.portsStereoRCA = 0;
+        this.portPlates = 0;
         this.#indicatorBOB = null;
         this.#indicatorCAR = null;
         this.#indicatorCLR = null;
@@ -177,6 +178,7 @@ const EDGEWORK_FIELD = {
     BATTERIES_AA: ["batteriesAA"],
     BATTERIES_D: ["batteriesD"],
     PORTS: ["portsDVID", "portsParallel", "portsPS2", "portsRJ45", "portsSerial", "portsStereoRCA"],
+    PORT_PLATES: ["portPlates"],
     PORTS_DVID: ["portsDVID"],
     PORTS_PARALLEL: ["portsParallel"],
     PORTS_PS2: ["portsPS2"],
