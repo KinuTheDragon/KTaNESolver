@@ -70,6 +70,7 @@
         for (let i = path.length; i >= 0; i--) {
             solutions[i] = findSolutionFrom(path, i, solutions);
         }
+        console.log(solutions);
         return solutions[0];
     }
 
