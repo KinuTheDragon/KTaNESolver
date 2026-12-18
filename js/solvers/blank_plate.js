@@ -53,27 +53,24 @@
     }
 
     function findSolutionFrom(path, pos, prevSolutions) {
-        let currentTile = pos === 0 ? "_" : path[pos - 1];
+        let restOfPath = path.slice(pos) + "____";
         let possibilities = [];
-        if (currentTile === "_" && prevSolutions[pos + 1] !== null)
+        if (/^_/.test(restOfPath) && prevSolutions[pos + 1] !== null)
             possibilities.push(">" + prevSolutions[pos + 1]);
-        if (currentTile !== "x" &&
-            (pos + 2 >= path.length || (path[pos + 2] === "_" && prevSolutions[pos + 4] !== null))
-        )
-            possibilities.push("^" + prevSolutions[pos + 4]);
-        if (currentTile !== "*" &&
-            (pos + 1 >= path.length || (path[pos + 1] === "_" && prevSolutions[pos + 3] !== null))
-        )
+        if (/^[_*]{2}_/.test(restOfPath) && prevSolutions[pos + 3] !== null)
             possibilities.push("v" + prevSolutions[pos + 3]);
+        if (/^[_x]{3}_/.test(restOfPath) && prevSolutions[pos + 4] !== null)
+            possibilities.push("^" + prevSolutions[pos + 4]);
         if (possibilities.length) return possibilities.toSorted((a, b) => a.length - b.length)[0];
         return null;
     }
 
     function findShortestSolution(path) {
-        let solutions = new Array(path.length + 1).fill(null).concat(["", "", "", ""]);
+        let solutions = new Array(path.length).fill(null).concat(["", "", "", ""]);
         for (let i = path.length; i >= 0; i--) {
             solutions[i] = findSolutionFrom(path, i, solutions);
         }
+        console.log(solutions);
         return solutions[0];
     }
 
@@ -85,7 +82,8 @@
             if (isNaN(+void_)) return "Invalid number: " + void_;
         }
         if (voids.length !== 3 && voids.length !== 1) return "Invalid: Plate should have 1 or 3 numbers";
-        return findShortestSolution(getPath()) + "\n(^ = top, > = middle, v = bottom)";
+        console.log(getPath());
+        return (findShortestSolution(getPath()) ?? "No solution found.") + "\n(^ = top, > = middle, v = bottom)";
     }
 
     registerSolver("Blank Plate", setUpBlankPlateUI, [EDGEWORK_FIELD.SERIAL_NUMBER]);
