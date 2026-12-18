@@ -49,10 +49,18 @@
         };
     }
 
-    function stepCreature(creature) {
+    function calculateVoids() {
+        return POSSIBLE_VOIDS.filter(x => x[1]()).map(x => parseCoords(x[0]));
+    }
+
+    function stepCreature(creature, voids) {
         let direction = DIRECTIONS[creature.facing];
         creature.pos[0] += direction[0];
         creature.pos[1] += direction[1];
+        if (voids.some(x => x[0] === creature.pos[0] && x[1] === creature.pos[1])) {
+            creature.pos[0] += direction[0];
+            creature.pos[1] += direction[1];
+        }
         creature.moveCounter++;
         if (isEdgeTile(creature.pos)) {
             creature.facing = (creature.facing + 3) % 6;
@@ -74,10 +82,10 @@
         }
     }
 
-    function findSolution(creatures) {
+    function findSolution(creatures, voids) {
         let steps = 0;
         while (!creatures.every(x => x.pos[0] === x.goal[0] && x.pos[1] === x.goal[1])) {
-            creatures.forEach(x => stepCreature(x));
+            creatures.forEach(x => stepCreature(x, voids));
             steps++;
             if (steps > 500) return null;
         }
@@ -88,7 +96,8 @@
         let lines = parseLines();
         if (lines.includes(null)) return "Invalid line " + (lines.indexOf(null) + 1);
         let creatures = lines.map(x => generateCreature(x));
-        let solution = findSolution(creatures);
+        let voids = calculateVoids();
+        let solution = findSolution(creatures, voids);
         if (solution === null) return "Could not find solution within 500 seconds.";
         return "Press the plate, then again " + solution + " second" + (solution === 1 ? "" : "s") + " later.";
     }

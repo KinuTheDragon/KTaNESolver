@@ -113,17 +113,22 @@
         let x = v1 + v2;
         let y = v3 + v4;
         if (solverFields.comma) [x, y] = [y, x];
+        let firstPress, secondPress;
         switch (solverFields.quoteType) {
             case "Single quotes (')":
-                return `Press when the sum of the last two digits of the timer is ` +
-                       `${mod(x, 9) + 3}, and again when it is ${mod(y, 9) + 3}.`;
+                [firstPress, secondPress] = [mod(x, 9) + 3, mod(y, 9) + 3];
+                break;
             case "Double quotes (\")":
-                return `Press when the sum of the last two digits of the timer is ` +
-                       `${mod(2 * x, 9) + 3}, and again when it is ${mod(2 * y, 9) + 3}.`;
+                [firstPress, secondPress] = [mod(2 * x, 9) + 3, mod(2 * y, 9) + 3];
+                break;
             case "No quotes":
-                return `Press when the last digit of the timer is ${mod(x, 10)}, ` +
-                       `and again when it is ${mod(y, 10)}.`;
+                [firstPress, secondPress] = [mod(x, 10), mod(y, 10)];
+                break;
         }
+        if (firstPress === secondPress)
+            return `Double-tap the button when the sum of the last two digits of the timer is ${firstPress}.`;
+        return `Press when the sum of the last two digits of the timer is ` +
+               `${firstPress}, and again when it is ${secondPress}.`;
     }
 
     registerSolver("Bamboozling Button", setUpBamboozlingButtonUI, []);
